@@ -37,12 +37,28 @@ użytku komercyjnego i ma najkrótszy czas odpowiedzi w Europie. Dla narzędzia,
 może trafić na listę „darmowe zdjęcia do dokumentów", limit transferu jest jedyną rzeczą,
 o którą naprawdę warto się martwić.
 
-### Cloudflare Pages
+### Cloudflare Pages — przez GitHub
 
-1. Wrzuć repozytorium na GitHub.
-2. Cloudflare Dashboard → Workers & Pages → Create → Pages → Connect to Git.
-3. Framework preset: **None**. Build command: **puste**. Output directory: **`/`**.
-4. Save and Deploy. Strona staje pod `nazwa.pages.dev`.
+Wdrożenie przy każdym `git push`, bez niczego do zainstalowania.
+
+1. [dash.cloudflare.com](https://dash.cloudflare.com) → **Compute (Workers & Pages)** → **Create** → zakładka **Pages** → **Connect to Git**.
+2. Autoryzuj GitHuba i wybierz repozytorium `fotomat`.
+3. Ustawienia budowania:
+   - Framework preset: **None**
+   - Build command: **zostaw puste**
+   - Build output directory: **`/`**
+4. **Save and Deploy**. Po minucie strona stoi pod `fotomat.pages.dev`.
+
+### Cloudflare Pages — wprost z dysku, bez GitHuba
+
+```bash
+npx wrangler login                        # jednorazowo, otwiera przeglądarkę
+npx wrangler pages deploy                 # czyta wrangler.toml
+```
+
+Pierwsze polecenie `deploy` zakłada projekt. Każde kolejne publikuje bieżący stan
+katalogu — bez commita, bez repozytorium. Pages pomija pliki zaczynające się
+od kropki, więc `.git` i `.github` nie trafiają na serwer.
 
 ### GitHub Pages
 

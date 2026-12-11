@@ -1,0 +1,10 @@
+# Cloudflare Pages. Strona jest statyczna, więc katalogiem wyjściowym jest
+# po prostu korzeń repozytorium — nic się nie buduje.
+#
+# Pages pomija pliki i katalogi zaczynające się od kropki, więc .git i .github
+# nie trafiają na serwer. Plik _headers jest czytany przez Cloudflare i też
+# nie jest serwowany.
+
+name = "fotomat"
+pages_build_output_dir = "."
+compatibility_date = "2026-12-11"
