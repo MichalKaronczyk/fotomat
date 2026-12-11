@@ -1,206 +1,268 @@
-# Fotomat — zdjęcia do dokumentów na jednym arkuszu
+<div align="center">
 
-Statyczna strona, która przygotowuje gotowy plik do wydruku w fotokiosku (np. Rossmann):
-użytkownik wgrywa swoje zdjęcie, wybiera typ dokumentu albo własny rozmiar, format papieru
-i liczbę sztuk — strona kadruje, skaluje i układa zdjęcia na arkuszu, a potem oddaje JPG lub PDF.
+# Fotomat
 
-Wszystko dzieje się w przeglądarce. Nie ma backendu, nie ma uploadu, zdjęcie nie opuszcza urządzenia.
+**ID photos. Exactly the right size.**
 
-**Na żywo: <https://michalkaronczyk.github.io/fotomat/>**
+Turn one phone photo into a print-ready sheet of passport photos.
+Take it to any photo kiosk, pay for a single print, cut out eight.
 
-## Uruchomienie lokalne
+[**Open Fotomat →**](https://fotomat.mikhail-karonchyk.workers.dev/)
 
-```bash
-cd photo_printer
-python3 -m http.server 8777
-# http://localhost:8777
+<sub>
+🇵🇱 <a href="https://fotomat.mikhail-karonchyk.workers.dev/?lang=pl">Polski</a> ·
+🇬🇧 <a href="https://fotomat.mikhail-karonchyk.workers.dev/?lang=en">English</a> ·
+🇩🇪 <a href="https://fotomat.mikhail-karonchyk.workers.dev/?lang=de">Deutsch</a> ·
+🇪🇸 <a href="https://fotomat.mikhail-karonchyk.workers.dev/?lang=es">Español</a>
+</sub>
+
+<br>
+
+![Fotomat in 33 seconds](docs/fotomat.gif)
+
+<sub><a href="docs/fotomat.mp4">Watch the full-quality MP4</a> · 33 s · no sound</sub>
+
+</div>
+
+---
+
+## Why this exists
+
+A set of ID photos at a studio costs around 40–60 zł. A 10 × 15 cm print at a
+drugstore kiosk costs about one złoty, and eight 35 × 45 mm photos fit on it.
+
+The entire difference is that somebody has to crop the photo correctly and
+arrange it on the paper. That is arithmetic, and a computer does it instantly.
+
+**Fotomat does the arithmetic. You keep the złotówki.**
+
+## The hard part isn't the size
+
+Offices rarely reject a photo for being the wrong format. They reject it because
+**the head is the wrong size inside the frame** — and that is invisible to the eye.
+
+<table>
+<tr>
+<td width="46%" valign="top">
+
+<img src="docs/img/head.png" alt="The crop frame with the two measuring handles">
+
+</td>
+<td valign="top">
+
+Drag two handles — one to the crown, one to the chin. Fotomat converts that
+distance into **millimetres on the printed photo** and compares it against the
+requirement for the document you picked.
+
+```
+HEAD      34 mm   ████████████░   required 32–36 mm
+QUALITY  527 DPI  ███████████░░   min 300 DPI
 ```
 
-Plik `index.html` można też otworzyć bezpośrednio z dysku — skrypty są ładowane klasycznymi
-tagami `<script>` (bez modułów ES), więc działa też przez `file://`.
+One click on **Fit the head** sets the zoom and position so the measurement
+lands in the middle of the allowed range.
 
-## Gdzie to postawić za darmo
+</td>
+</tr>
+</table>
 
-Strona jest w całości statyczna, bez kroku budowania i bez backendu, więc mieści się
-w darmowym planie każdej z poniższych platform. Pliki konfiguracyjne dla wszystkich
-czterech są już w repozytorium.
+## 69 documents from 51 countries
 
-| Platforma | Transfer | Ograniczenia | Plik w repo |
+<table>
+<tr>
+<td valign="top">
+
+Pick a country, then its documents. The differences are real and they matter:
+
+| | Passport | Visa |
+|---|---|---|
+| 🇨🇦 Canada | 50 × 70 mm | **35 × 45 mm** |
+| 🇯🇵 Japan | 35 × 45 mm | **45 × 45 mm** |
+| 🇺🇸 United States | 51 × 51 mm | 51 × 51 mm |
+| 🇨🇳 China | 33 × 48 mm | 33 × 48 mm |
+
+Every entry carries its size, its **head-height range** and its **background
+colour**. Poland alone has eleven separate documents, down to the 30 × 42 mm
+paper school ID that matches nothing else.
+
+Search works across country names in your language, document names, country
+codes and dimensions — `canada`, `visa`, `51x51`, `de` all find something.
+Nothing in the catalogue? Type your own millimetres and save them under a name.
+
+</td>
+<td width="38%" valign="top">
+
+<img src="docs/img/pick.png" alt="Country picker with flags">
+
+</td>
+</tr>
+</table>
+
+## Millimetres that survive the kiosk
+
+<table>
+<tr>
+<td width="30%" valign="top">
+
+<img src="docs/img/sheet.jpg" alt="Eight photos on one 10 × 15 print">
+
+</td>
+<td valign="top">
+
+A print sold as "10 × 15 cm" is really **4 × 6 inches — 102 × 152 mm**. Lay out
+for the nominal 100 × 150 and the kiosk rescales your file by 1.6%, turning a
+35 × 45 mm photo into 35.6 × 45.7 mm. Too big. Rejected.
+
+Fotomat lays out to the real size, checks both paper orientations and both photo
+rotations, and picks whichever fits the most. On a 10 × 15 print that is
+**eight photos**, not the four a typical template gives you.
+
+Every paper tile shows its own capacity live, so choosing a format stops being
+guesswork. There's an optional **50 mm ruler** printed in the margin — measure it
+after printing and you know instantly whether the kiosk rescaled anything.
+
+</td>
+</tr>
+</table>
+
+## Everything is free, and nothing is uploaded
+
+There is no server that receives files. Your photo is decoded, cropped, scaled
+and composited in your browser's memory, and the finished sheet is handed
+straight back to you.
+
+This isn't a privacy policy, it's the architecture — open the Network tab and
+watch nothing leave. Even the fonts are served from this repository rather than
+from Google, so the page makes **zero third-party requests**.
+
+| | |
+|---|---|
+| **Free** | No account, no plan, no watermark, no export limit. |
+| **No upload** | Nothing is sent anywhere. Close the tab and the photo is gone. |
+| **No tracking** | No analytics, no cookies, no third-party requests. |
+| **Open source** | Read the code and check all of the above yourself. |
+
+## What you get out
+
+- **JPG** — put it on a USB stick or send it to the kiosk app.
+- **PDF** — carries exact physical millimetres, so a home printer gets it right
+  too. Turn scaling off in the print dialog.
+- **Print** — opens the sheet at its true size and calls up the print dialog.
+
+300 or 600 DPI. A 10 × 15 sheet at 600 DPI is 2409 × 3591 px.
+
+## Run it yourself
+
+```bash
+git clone https://github.com/MichalKaronczyk/fotomat.git
+cd fotomat
+python3 -m http.server 8777      # → http://localhost:8777
+```
+
+No build step, no dependencies, no package manager. `index.html` also opens
+straight from disk over `file://` — the scripts are plain `<script>` tags.
+
+### Deploy it for free
+
+Static files, so every free tier fits. Config for all four is already here.
+
+| Platform | Bandwidth | Catch | Config |
 |---|---|---|---|
-| **Cloudflare Pages** | bez limitu | 500 wdrożeń / mies., 25 MiB na plik | `_headers` |
-| GitHub Pages | 100 GB / mies. (miękki) | repo do 1 GB, nie dla stron komercyjnych | `.github/workflows/pages.yml` |
-| Netlify | 100 GB / mies. | 300 kredytów, 15 na wdrożenie | `netlify.toml` |
-| Vercel | 100 GB / mies. | plan Hobby tylko do użytku niekomercyjnego | `vercel.json` |
+| **Cloudflare Pages / Workers** | unlimited | 500 deploys/month | `_headers` |
+| GitHub Pages | 100 GB (soft) | not for commercial sites | `.github/workflows/pages.yml` |
+| Netlify | 100 GB | 300 credits, 15 per deploy | `netlify.toml` |
+| Vercel | 100 GB | Hobby is non-commercial only | `vercel.json` |
 
-**Rekomendacja: Cloudflare Pages.** Jako jedyna daje nielimitowany transfer, nie zabrania
-użytku komercyjnego i ma najkrótszy czas odpowiedzi w Europie. Dla narzędzia, które
-może trafić na listę „darmowe zdjęcia do dokumentów", limit transferu jest jedyną rzeczą,
-o którą naprawdę warto się martwić.
+Cloudflare is the pick: the only one with unlimited bandwidth and no commercial
+restriction. Framework preset **None**, build command **empty**, output `/`.
 
-### Cloudflare Pages — przez GitHub
+> **Careful:** don't add a `wrangler.toml`. Cloudflare reads it as a Workers
+> project and runs `npx wrangler deploy`, which fails on a missing entry point.
+> For the CLI route use `npx wrangler pages deploy . --project-name=fotomat`.
 
-Wdrożenie przy każdym `git push`, bez niczego do zainstalowania.
-
-1. [dash.cloudflare.com](https://dash.cloudflare.com) → **Compute (Workers & Pages)** → **Create** → zakładka **Pages** → **Connect to Git**.
-2. Autoryzuj GitHuba i wybierz repozytorium `fotomat`.
-3. Ustawienia budowania:
-   - Framework preset: **None**
-   - Build command: **zostaw puste**
-   - Build output directory: **`/`**
-4. **Save and Deploy**. Po minucie strona stoi pod `fotomat.pages.dev`.
-
-### Cloudflare Pages — wprost z dysku, bez GitHuba
-
-```bash
-npx wrangler login                                        # jednorazowo
-npx wrangler pages deploy . --project-name=fotomat
-```
-
-Ważne: **`pages deploy`, nie `deploy`**. To drugie wdraża Workera i wywraca się
-na „Missing entry-point to Worker script".
-
-W repozytorium celowo nie ma `wrangler.toml`. Jego obecność sprawia, że system
-budowania Cloudflare rozpoznaje projekt jako Workera i sam podstawia polecenie
-`npx wrangler deploy` — a to nie jest to, czym jest ta strona.
-
-### GitHub Pages
-
-```bash
-git init && git add . && git commit -m "Fotomat"
-git branch -M main
-git remote add origin git@github.com:UZYTKOWNIK/fotomat.git
-git push -u origin main
-```
-
-Settings → Pages → Source: **GitHub Actions**. Workflow jest już w repozytorium,
-więc pierwszy push od razu publikuje stronę.
-
-### Netlify i Vercel
-
-Obie wykrywają swoje pliki konfiguracyjne same. Wystarczy wskazać repozytorium
-i zostawić polecenie budowania puste.
-
-## Co strona potrafi
-
-- **Katalog 69 dokumentów z 51 krajów** — wybierasz najpierw kraj (z flagą), potem jego
-  dokumenty. Kanada rozróżnia paszport 50 × 70 i wizę 35 × 45, Japonia paszport 35 × 45
-  i wizę 45 × 45, Polska ma jedenaście osobnych pozycji. Wyszukiwarka szuka po nazwie kraju,
-  nazwie dokumentu, kodzie kraju i wymiarach, ignorując znaki diakrytyczne.
-- **Cztery języki** — polski, angielski, niemiecki i hiszpański. Nazwy krajów bierze
-  `Intl.DisplayNames`, więc tłumaczą się same i nie da się ich przekręcić.
-- **Wymagania pod ręką** — po wyborze dokumentu pokazuje się kafelek z kolorem tła,
-  zakresem wysokości głowy i dwoma stałymi regułami (twarz 70–80% kadru, zdjęcie
-  nie starsze niż pół roku).
-- **Własne rozmiary** — wpisujesz milimetry, zapisujesz pod nazwą, trafiają do zakładki „Moje”
-  w `localStorage` tej przeglądarki.
-- **Kontrola wysokości głowy** — przeciągasz dwa uchwyty na czubek głowy i brodę, a strona
-  liczy, ile milimetrów ma głowa na wydruku i porównuje z wymaganiem dla wybranego dokumentu.
-  Przycisk „Dopasuj głowę” sam ustawia powiększenie i kadr tak, żeby trafić w środek zakresu.
-- **Wskaźniki zgodności** — wysokość głowy i efektywne DPI, oba z progiem i kolorem.
-- **Korekta zdjęcia** — obrót, lustro, jasność, kontrast i wybielanie tła.
-- **Arkusz** — klikasz pole, żeby ustawić liczbę zdjęć; każdy kafelek papieru pokazuje,
-  ile sztuk się na nim zmieści.
-- **Wyjście** — JPG, PDF w dokładnych milimetrach albo bezpośredni druk.
-
-## Struktura
+## How it's built
 
 ```
-index.html        strona główna
-kreator.html      narzędzie
+index.html        landing page
+kreator.html      the editor
 
-css/tokens.css    warstwa wspólna: palety, fonty, pasek górny, stopka, przyciski
-css/landing.css   strona główna
-css/kreator.css   warsztat
+css/tokens.css    shared layer: palette, fonts, top bar, footer, buttons
+css/landing.css   landing page
+css/kreator.css   the workbench
 
-fonts/            Inter i IBM Plex Mono (woff2, subsety latin + latin-ext)
+fonts/            Inter and IBM Plex Mono (woff2, latin + latin-ext subsets)
 
-js/i18n.js        silnik tłumaczeń, przełącznik języka, nazwy krajów z Intl.DisplayNames
-i18n/pl.js        teksty interfejsu — polski
-i18n/en.js        angielski
-i18n/de.js        niemiecki
-i18n/es.js        hiszpański
+js/i18n.js        translation engine; country names from Intl.DisplayNames
+i18n/{pl,en,de,es}.js   interface strings
 
-js/data.js        kraje, dokumenty, formaty odbitek, wyszukiwarka, własne rozmiary
-js/imaging.js     wczytanie pliku (z EXIF), kadrowanie, skalowanie etapowe, korekta, wybielanie tła
-js/layout.js      dobór siatki na arkuszu i rysowanie arkusza do pliku
-js/pdf.js         minimalny generator PDF z osadzonym JPEG-iem
-js/handoff.js     przekazanie zdjęcia ze strony głównej do kreatora
-js/landing.js     strona główna: menu, rozwijane sekcje, lista formatów, wgrywanie
-js/app.js         kreator: katalog, kadr, pomiar głowy, podgląd arkusza, pobieranie
+js/data.js        countries, documents, paper formats, search, custom sizes
+js/imaging.js     file loading (EXIF), cropping, stepped downscaling, background whitening
+js/layout.js      sheet grid solver and canvas renderer
+js/pdf.js         minimal PDF writer with an embedded JPEG
+js/handoff.js     passes the photo from the landing page to the editor
+js/app.js         the editor
 ```
 
-Strona główna ładuje `data.js` i `layout.js`, więc liczby na liście formatów („8 szt. na 10 × 15”)
-są liczone tą samą funkcją co w kreatorze. Nie da się ich rozminąć z rzeczywistością —
-i od razu to wyszło: projekt graficzny zakładał dla wizy USA 4 sztuki, a mieszczą się 2.
+A few decisions worth knowing about:
 
-### Adresy i przekazywanie stanu
+**Two-stage image pipeline.** The original is never overwritten. Rotation,
+mirroring, brightness, contrast and background whitening compose onto a separate
+working canvas that cropping reads from — so every slider is undoable at full
+quality.
 
-- `kreator.html?doc=ca-passport` otwiera kreator z wybranym dokumentem, `&paper=a4` i `&n=8`
-  dokładają resztę, `&lang=de` ustawia język.
-- Zdjęcie wgrane na stronie głównej jedzie do kreatora przez **IndexedDB**, a nie przez adres URL
-  czy `sessionStorage`: zostaje na urządzeniu, nie ma limitu kilku megabajtów, a kreator kasuje
-  wpis natychmiast po odebraniu.
+**The preview is DOM, the output is canvas.** The on-screen sheet is HTML so you
+can click individual slots and animate them in CSS; the file is drawn separately
+on a canvas. Both read the same `slotPositions()`, so the preview cannot drift
+from the print.
 
-Zdjęcie przechodzi przez dwa etapy. Oryginał nigdy nie jest nadpisywany, a korekty składają się
-na „płótno robocze”, na którym działa kadrowanie — dzięki temu każdy suwak można cofnąć
-bez utraty jakości.
+**Stepped downscaling.** Shrinking in one `drawImage` loses detail, so the image
+is halved repeatedly until it approaches the target size.
 
-Podgląd arkusza jest zbudowany z elementów DOM, żeby dało się klikać pojedyncze pola
-i żeby pojawianie się zdjęć dało się animować w CSS. Plik wyjściowy rysuje osobno canvas
-w `layout.js`. Oba czytają tę samą funkcję `slotPositions()`, więc podgląd nie może się
-rozjechać z wydrukiem.
+**Country names come from `Intl.DisplayNames`.** 51 countries × 4 languages is
+204 strings the browser already knows. Not writing them means not misspelling
+them.
 
-## Design
+**The photo travels by IndexedDB.** Upload on the landing page and the file
+reaches the editor without a re-pick, without a size limit and without leaving
+the device. The editor deletes the entry the moment it reads it.
 
-Język wizualny: przyrząd pomiarowy. Grafit na papierze, jeden chłodny akcent (`#2E4A7D`),
-liczby pisane monospace'em. Arkusz jest opisany liniami wymiarowymi jak na rysunku
-technicznym — bo cała wartość tego narzędzia to „dokładnie 35 × 45 mm, nie 35,6 × 45,7”.
+**No JavaScript, no blank page.** The entry animation only hides content when
+scripts are running and can reveal it again, a 1.5 s fallback reveals it anyway,
+and a startup error prints what broke instead of showing white.
 
-Strona główna jest przeniesiona z projektu w Figmie. Zachowane są wszystkie wymiary,
-odstępy i rozwiązania z oryginału: hero w podziale 54/46 z siatką pod spodem, odbitka
-obrócona o 1,5° jak odłożona na blat, diagramy kroków rysowane samym CSS-em, granatowy
-pas prywatności i ciemne CTA na końcu.
+## Where the numbers come from
 
-Fonty są hostowane lokalnie, nie z Google Fonts. Strona obiecuje, że zdjęcie nie opuszcza
-urządzenia — byłoby niespójne, gdyby sama wysyłała do Google informację o każdej wizycie.
-Inter i IBM Plex są na licencji SIL OFL 1.1, więc można je redystrybuować razem z projektem.
+- [rossmann.photoaid.com](https://rossmann.photoaid.com/) — requirements and the
+  four-up print template; 35 × 45 mm at 600 DPI.
+- [rozmiar.com](https://www.rozmiar.com/zdjec.php) — Polish document sizes.
+- [timestampcamera.net](https://timestampcamera.net/passport-photo-size-chart) —
+  the combined table of sizes, head heights and background colours used for most
+  of the international catalogue.
+- Polish Ministry of Education regulation of 29 Dec 2014 — the 30 × 42 mm school ID.
+- Canada's 50 × 70 mm passport vs 35 × 45 mm visa, and Japan's 35 × 45 mm passport
+  vs 45 × 45 mm visa, confirmed with the issuing authorities.
 
-Jedno odstępstwo od projektu: zamiast `ui-monospace` (czyli SF Mono na Macu, ale Consolas
-na Windowsie — zupełnie inny rysunek litery) używamy **IBM Plex Mono**. Font jest wtedy
-ten sam na każdym systemie, a że to krój z tej samej rodziny technicznych grotesków,
-różnicy wobec makiety praktycznie nie widać.
+One correction to the source: it lists Spain as "32 × 26 mm", which is the
+dimensions transposed. The catalogue uses 26 × 32 mm.
 
-## Jak liczone są wymiary
+**Visa requirements change.** Check them at the source before you file anything.
 
-- Wymiary papieru podane są w **rzeczywistych milimetrach**, nie nominalnych: laby fotograficzne
-  pracują na calach, więc „10 × 15 cm” to 4 × 6″ = 102 × 152 mm. Gdyby przyjąć 100 × 150 mm,
-  kiosk przeskalowałby plik o ~1,6% i zdjęcie 35 × 45 mm wyszłoby 35,6 × 45,7 mm.
-- Program sprawdza oba ustawienia arkusza (pionowo/poziomo) i oba obroty zdjęcia, po czym
-  wybiera wariant, w którym mieści się najwięcej sztuk. Na 10 × 15 cm przy zdjęciu 35 × 45 mm
-  wychodzi **8 sztuk** (szablon Rossmanna daje 4).
-- Każdy kafelek papieru pokazuje, ile zdjęć się na nim zmieści przy obecnych ustawieniach.
-  Liczba przelicza się na bieżąco, więc wybór formatu nie jest zgadywaniem.
-- Liczbę zdjęć ustawiasz klikając pole na podglądzie arkusza albo przyciskami − / +.
-- Opcjonalna **linijka kontrolna 50 mm** drukuje się w wolnym miejscu arkusza — po wydruku
-  wystarczy przyłożyć zwykłą linijkę, żeby sprawdzić, czy kiosk niczego nie przeskalował.
-- Skalowanie zdjęcia idzie etapami (po połowie), żeby mocne pomniejszenie nie gubiło ostrości.
-- Strona ostrzega, gdy przy obecnym kadrze efektywna rozdzielczość spada poniżej 300 DPI.
+## What Fotomat will not do
 
-## Źródła specyfikacji
+- It won't find the face for you. You place the two measuring handles yourself.
+- It won't certify biometric compliance. The head check is help, not a ruling.
+- It won't rescue a blurry photo — but it will warn you below 300 DPI.
+- Background whitening floods from the edges of the photo, so it needs a plain
+  light wall. On a patterned background, leave it off and take the photo again.
 
-- [rossmann.photoaid.com](https://rossmann.photoaid.com/) — obsługiwane dokumenty,
-  wymiar 35 × 45 mm w 600 DPI, szablon 4 zdjęć na odbitce 10 × 15 cm, wymagania
-  (białe tło, twarz 70–80% kadru, zdjęcie nie starsze niż 6 miesięcy).
-- [rozmiar.com/zdjec.php](https://www.rozmiar.com/zdjec.php) — wymiary zdjęć do dokumentów polskich.
-- [timestampcamera.net](https://timestampcamera.net/passport-photo-size-chart) — zbiorcza tabela
-  wymiarów, wysokości głowy i kolorów tła dla kilkudziesięciu krajów. Stąd pochodzi większość
-  katalogu wiz i paszportów; wartość „głowa” z tej tabeli napędza prowadnice i kontrolę zgodności.
-- Rozporządzenie MEN z 29.12.2014 — legitymacja szkolna 30 × 42 mm.
-- Formaty odbitek (9 × 13, 10 × 15, 13 × 18, 15 × 21, 20 × 30, A4, A3, 10 × 10, 10 × 30)
-  i ich dostępność — oferta fotokiosków i aplikacji Rossmann Foto, stan na grudzień 2026.
+---
 
-Jedna poprawka wobec źródła: tabela podaje dla Hiszpanii „32 × 26 mm”, co jest przestawieniem
-wymiarów — w katalogu jest 26 × 32 mm. Wymagania wizowe bywają zmieniane, więc przed wizytą
-w urzędzie warto je sprawdzić u źródła.
+<div align="center">
+<sub>
 
-Projekt nie jest powiązany z Rossmannem.
+Independent project, not affiliated with Rossmann.<br>
+Inter and IBM Plex are licensed under the SIL Open Font License 1.1.<br>
+The demo video uses the app's own placeholder silhouette, not a real person.
+
+</sub>
+</div>
