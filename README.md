@@ -52,13 +52,16 @@ Wdrożenie przy każdym `git push`, bez niczego do zainstalowania.
 ### Cloudflare Pages — wprost z dysku, bez GitHuba
 
 ```bash
-npx wrangler login                        # jednorazowo, otwiera przeglądarkę
-npx wrangler pages deploy                 # czyta wrangler.toml
+npx wrangler login                                        # jednorazowo
+npx wrangler pages deploy . --project-name=fotomat
 ```
 
-Pierwsze polecenie `deploy` zakłada projekt. Każde kolejne publikuje bieżący stan
-katalogu — bez commita, bez repozytorium. Pages pomija pliki zaczynające się
-od kropki, więc `.git` i `.github` nie trafiają na serwer.
+Ważne: **`pages deploy`, nie `deploy`**. To drugie wdraża Workera i wywraca się
+na „Missing entry-point to Worker script".
+
+W repozytorium celowo nie ma `wrangler.toml`. Jego obecność sprawia, że system
+budowania Cloudflare rozpoznaje projekt jako Workera i sam podstawia polecenie
+`npx wrangler deploy` — a to nie jest to, czym jest ta strona.
 
 ### GitHub Pages
 
