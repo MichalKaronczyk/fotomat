@@ -6,6 +6,8 @@ i liczbę sztuk — strona kadruje, skaluje i układa zdjęcia na arkuszu, a pot
 
 Wszystko dzieje się w przeglądarce. Nie ma backendu, nie ma uploadu, zdjęcie nie opuszcza urządzenia.
 
+**Na żywo: <https://michalkaronczyk.github.io/fotomat/>**
+
 ## Uruchomienie lokalne
 
 ```bash
