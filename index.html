@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-i18n="page.title">Fotomat — zdjęcia do dokumentów do druku w fotokiosku</title>
+<meta name="description" data-i18n="page.desc" content="Przygotuj 8 zdjęć do dowodu na jednej odbitce 10 × 15 cm.">
+<link rel="alternate" hreflang="pl" href="?lang=pl">
+<link rel="alternate" hreflang="en" href="?lang=en">
+<link rel="alternate" hreflang="de" href="?lang=de">
+<link rel="alternate" hreflang="es" href="?lang=es">
+<link rel="stylesheet" href="css/tokens.css?v=6">
+<link rel="stylesheet" href="css/landing.css?v=6">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' fill='%23F7F5EF'/><rect x='3' y='2' width='4.5' height='5.5' fill='%2315171A'/><rect x='8.5' y='2' width='4.5' height='5.5' fill='%232E4A7D'/><rect x='3' y='8.5' width='4.5' height='5.5' fill='%2315171A'/><rect x='8.5' y='8.5' width='4.5' height='5.5' fill='%2315171A'/></svg>">
+</head>
+<body>
+
+<div class="site-shell">
+
+  <header class="topbar">
+    <a class="brand" href="#top">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span>Fotomat</span>
+    </a>
+    <nav class="nav-links" id="nav" aria-label="Fotomat">
+      <a href="#jak-to-dziala" data-i18n="nav.how">Jak to działa</a>
+      <a href="#formaty" data-i18n="nav.formats">Formaty</a>
+      <a href="#mozliwosci" data-i18n="nav.features">Możliwości</a>
+      <a href="#faq" data-i18n="nav.faq">Pytania</a>
+      <span class="langs" id="langs"></span>
+      <a class="nav-cta" href="kreator.html"><span data-i18n="nav.open">Otwórz kreator</span>
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true" width="16" height="16"><path d="M5 15 15 5M7 5h8v8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </nav>
+    <button class="menu-button" id="menu" aria-expanded="false" aria-controls="nav" data-i18n-attr="aria-label:nav.menu">
+      <svg class="menu-closed" viewBox="0 0 20 20" fill="none" aria-hidden="true" width="20" height="20"><path d="M3 6h14M3 14h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      <svg class="menu-opened" viewBox="0 0 20 20" fill="none" aria-hidden="true" width="20" height="20" hidden><path d="m5 5 10 10M15 5 5 15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </header>
+
+  <main id="top">
+
+    <section class="hero">
+      <div class="hero-grid" aria-hidden="true"></div>
+
+      <div class="hero-copy">
+        <p class="eyebrow"><span></span> <span data-i18n="hero.eyebrow">LICZONE W PRZEGLĄDARCE</span></p>
+        <h1 data-i18n-html="hero.h1">Zdjęcia do dokumentów.</h1>
+        <p data-i18n="hero.lead">Przygotuj 8 zdjęć do dowodu na jednej odbitce 10 × 15 cm.</p>
+
+        <div class="hero-actions">
+          <a class="button button-dark" href="#start"><span data-i18n="hero.cta">Przygotuj arkusz</span>
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true" width="16" height="16"><path d="M5 15 15 5M7 5h8v8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a class="text-link" href="#jak-to-dziala"><span data-i18n="hero.more">Zobacz, jak to działa</span> <span>↓</span></a>
+        </div>
+
+        <div class="hero-proof">
+          <div><strong class="mono" id="proof-formats">58</strong><span data-i18n="proof.formats">formatów</span></div>
+          <div><strong class="mono">300–600</strong><span data-i18n="proof.dpi">DPI</span></div>
+          <div><strong class="mono">0</strong><span data-i18n="proof.uploads">uploadów</span></div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="sheet-wrap">
+          <div class="measure measure-top"><span>102 mm</span></div>
+          <div class="measure measure-side"><span>152 mm</span></div>
+          <div class="photo-sheet">
+            <div class="sheet-label" data-i18n="sheet.badge">10 × 15 / 8 SZT.</div>
+            <div class="photo-grid" id="photo-grid"></div>
+            <div class="ruler"><span>0</span><i></i><span>50 mm</span></div>
+          </div>
+        </div>
+        <div class="annotation annotation-a"><span>01</span> <span data-i18n="ann.1">automatyczny układ</span></div>
+        <div class="annotation annotation-b"><span>02</span> <span data-i18n="ann.2">linie cięcia</span></div>
+      </div>
+    </section>
+
+    <section class="trust-strip">
+      <p data-i18n="trust.1">Zdjęcie zostaje na Twoim urządzeniu</p>
+      <span></span>
+      <p data-i18n="trust.2">Wymiary zgodne z dokumentem</p>
+      <span></span>
+      <p data-i18n="trust.3">Gotowy JPG lub PDF</p>
+    </section>
+
+    <section class="section how" id="jak-to-dziala">
+      <div class="section-heading">
+        <div><span>01</span> <span data-i18n="how.kicker">JAK TO DZIAŁA</span></div>
+        <h2 data-i18n-html="how.h2">Od zdjęcia z telefonu do gotowej odbitki.</h2>
+        <p data-i18n="how.lead">Cztery kroki.</p>
+      </div>
+      <div class="steps">
+        <article class="step">
+          <div class="step-top"><span>01</span><i></i></div>
+          <div class="step-diagram diagram-01" aria-hidden="true"><span></span></div>
+          <h3 data-i18n="step.1.t">Wgraj zdjęcie</h3>
+          <p data-i18n="step.1.d"></p>
+        </article>
+        <article class="step">
+          <div class="step-top"><span>02</span><i></i></div>
+          <div class="step-diagram diagram-02" aria-hidden="true"><span></span></div>
+          <h3 data-i18n="step.2.t">Wybierz dokument</h3>
+          <p data-i18n="step.2.d"></p>
+        </article>
+        <article class="step">
+          <div class="step-top"><span>03</span><i></i></div>
+          <div class="step-diagram diagram-03" aria-hidden="true"><span></span></div>
+          <h3 data-i18n="step.3.t">Dopasuj kadr</h3>
+          <p data-i18n="step.3.d"></p>
+        </article>
+        <article class="step">
+          <div class="step-top"><span>04</span><i></i></div>
+          <div class="step-diagram diagram-04" aria-hidden="true"><span></span></div>
+          <h3 data-i18n="step.4.t">Pobierz i wydrukuj</h3>
+          <p data-i18n="step.4.d"></p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section starter" id="start">
+      <div class="starter-copy">
+        <p class="section-kicker"><span>02</span> <span data-i18n="start.kicker">ZACZNIJ TUTAJ</span></p>
+        <h2 class="display" data-i18n="start.h2">Masz już zdjęcie?</h2>
+        <p data-i18n="start.lead"></p>
+        <ul>
+          <li><span>✓</span> <span data-i18n="start.li1"></span></li>
+          <li><span>✓</span> <span data-i18n="start.li2"></span></li>
+          <li><span>✓</span> <span data-i18n="start.li3"></span></li>
+        </ul>
+      </div>
+
+      <div class="upload-card" id="drop">
+        <input type="file" id="file" accept="image/jpeg,image/png,image/webp">
+        <div class="upload-icon" aria-hidden="true"><span>↑</span></div>
+        <h3 id="up-title" data-i18n="up.title">Upuść zdjęcie tutaj</h3>
+        <p id="up-sub" data-i18n="up.sub">albo wybierz plik z urządzenia</p>
+        <button class="button button-dark" id="up-btn" type="button" data-i18n="up.btn">Wybierz zdjęcie</button>
+        <small data-i18n="up.small"></small>
+      </div>
+    </section>
+
+    <section class="section formats-section" id="formaty">
+      <div class="section-heading compact">
+        <div><span>03</span> <span data-i18n="formats.kicker">POPULARNE FORMATY</span></div>
+        <h2 data-i18n-html="formats.h2">Wybierz dokument.</h2>
+        <a class="text-link" href="kreator.html"><span data-i18n="formats.all">Zobacz wszystkie formaty</span>
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true" width="16" height="16"><path d="M5 15 15 5M7 5h8v8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+      <div class="format-list" id="format-list">
+        <div class="format-list-head">
+          <span data-i18n="formats.col1">Dokument</span>
+          <span data-i18n="formats.col2">Wymiar</span>
+          <span data-i18n="formats.col3">Na 10 × 15</span>
+          <span></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section capabilities" id="mozliwosci">
+      <div class="cap-intro">
+        <p class="section-kicker"><span>04</span> <span data-i18n="cap.kicker">CO PILNUJE FOTOMAT</span></p>
+        <h2 class="display" data-i18n-html="cap.h2">Mniej zgadywania.</h2>
+        <p data-i18n="cap.lead"></p>
+      </div>
+
+      <div class="accordion" id="accordion">
+        <div class="accordion-item is-open">
+          <button type="button" aria-expanded="true">
+            <span class="accordion-number">01</span>
+            <span class="accordion-title" data-i18n="cap.1.t"></span>
+            <svg class="accordion-plus" viewBox="0 0 20 20" fill="none" aria-hidden="true" width="16" height="16"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </button>
+          <div class="accordion-content"><div>
+            <p data-i18n="cap.1.d"></p><strong data-i18n="cap.1.m"></strong>
+          </div></div>
+        </div>
+        <div class="accordion-item">
+          <button type="button" aria-expanded="false">
+            <span class="accordion-number">02</span>
+            <span class="accordion-title" data-i18n="cap.2.t"></span>
+            <svg class="accordion-plus" viewBox="0 0 20 20" fill="none" aria-hidden="true" width="16" height="16"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </button>
+          <div class="accordion-content"><div>
+            <p data-i18n="cap.2.d"></p><strong id="cap-countries"></strong>
+          </div></div>
+        </div>
+        <div class="accordion-item">
+          <button type="button" aria-expanded="false">
+            <span class="accordion-number">03</span>
+            <span class="accordion-title" data-i18n="cap.3.t"></span>
+            <svg class="accordion-plus" viewBox="0 0 20 20" fill="none" aria-hidden="true" width="16" height="16"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </button>
+          <div class="accordion-content"><div>
+            <p data-i18n="cap.3.d"></p><strong data-i18n="cap.3.m"></strong>
+          </div></div>
+        </div>
+        <div class="accordion-item">
+          <button type="button" aria-expanded="false">
+            <span class="accordion-number">04</span>
+            <span class="accordion-title" data-i18n="cap.4.t"></span>
+            <svg class="accordion-plus" viewBox="0 0 20 20" fill="none" aria-hidden="true" width="16" height="16"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </button>
+          <div class="accordion-content"><div>
+            <p data-i18n="cap.4.d"></p><strong data-i18n="cap.4.m"></strong>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="privacy">
+      <div class="privacy-mark" aria-hidden="true">
+        <svg viewBox="0 0 100 100">
+          <path d="M50 8 81 20v24c0 22-13 39-31 48-18-9-31-26-31-48V20L50 8Z" stroke="currentColor" stroke-width="2"/>
+          <path d="m35 50 10 10 21-23" stroke="currentColor" stroke-width="3"/>
+        </svg>
+      </div>
+      <div>
+        <p class="eyebrow light"><span></span> <span data-i18n="priv.eyebrow"></span></p>
+        <h2 class="display" data-i18n="priv.h2"></h2>
+        <p data-i18n="priv.lead"></p>
+      </div>
+      <div class="privacy-stat"><strong>0 B</strong><span data-i18n="priv.stat"></span></div>
+    </section>
+
+    <section class="section faq" id="faq">
+      <div class="section-heading compact">
+        <div><span>05</span> <span data-i18n="faq.kicker"></span></div>
+        <h2 data-i18n="faq.h2"></h2>
+      </div>
+      <div class="faq-list" id="faq-list">
+        <div class="faq-item is-open">
+          <button type="button" aria-expanded="true">
+            <span data-i18n="faq.q1"></span>
+            <svg class="faq-plus" viewBox="0 0 20 20" fill="none" aria-hidden="true" width="16" height="16"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </button>
+          <div><p data-i18n="faq.a1"></p></div>
+        </div>
+        <div class="faq-item">
+          <button type="button" aria-expanded="false">
+            <span data-i18n="faq.q2"></span>
+            <svg class="faq-plus" viewBox="0 0 20 20" fill="none" aria-hidden="true" width="16" height="16"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </button>
+          <div><p data-i18n="faq.a2"></p></div>
+        </div>
+        <div class="faq-item">
+          <button type="button" aria-expanded="false">
+            <span data-i18n="faq.q3"></span>
+            <svg class="faq-plus" viewBox="0 0 20 20" fill="none" aria-hidden="true" width="16" height="16"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </button>
+          <div><p data-i18n="faq.a3"></p></div>
+        </div>
+        <div class="faq-item">
+          <button type="button" aria-expanded="false">
+            <span data-i18n="faq.q4"></span>
+            <svg class="faq-plus" viewBox="0 0 20 20" fill="none" aria-hidden="true" width="16" height="16"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </button>
+          <div><p data-i18n="faq.a4"></p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="final-cta">
+      <span class="cta-index">35 × 45</span>
+      <div>
+        <p data-i18n="cta.pre"></p>
+        <h2 class="display" data-i18n-html="cta.h2"></h2>
+      </div>
+      <a class="button button-paper" href="kreator.html"><span data-i18n="cta.btn"></span>
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true" width="16" height="16"><path d="M5 15 15 5M7 5h8v8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </section>
+
+  </main>
+
+  <footer class="site-foot">
+    <a class="brand" href="#top">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span>Fotomat</span>
+    </a>
+    <p data-i18n="foot.note"></p>
+    <div>
+      <a href="#faq" data-i18n="nav.faq"></a>
+      <a href="#formaty" data-i18n="nav.formats"></a>
+      <a href="kreator.html" data-i18n="nav.creator"></a>
+    </div>
+    <small data-i18n="foot.rights"></small>
+  </footer>
+
+</div>
+
+<script src="js/i18n.js?v=6"></script>
+<script src="i18n/pl.js?v=6"></script>
+<script src="i18n/en.js?v=6"></script>
+<script src="i18n/de.js?v=6"></script>
+<script src="i18n/es.js?v=6"></script>
+<script src="js/data.js?v=6"></script>
+<script src="js/layout.js?v=6"></script>
+<script src="js/handoff.js?v=6"></script>
+<script src="js/landing.js?v=6"></script>
+</body>
+</html>

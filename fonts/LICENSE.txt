@@ -1,0 +1,12 @@
+Inter
+Copyright © 2016 The Inter Project Authors
+https://github.com/rsms/inter
+
+IBM Plex Mono
+Copyright © 2017 IBM Corp.
+https://github.com/IBM/plex
+
+Oba kroje na licencji SIL Open Font License 1.1 — https://scripts.sil.org/OFL
+
+Pliki w tym katalogu to subsety latin i latin-ext, pobrane z Google Fonts
+i hostowane lokalnie, żeby strona nie wykonywała żadnych zapytań do zewnętrznych serwerów.
